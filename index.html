@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>칠판 옆 영어</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- 칠판 장면. 나중에 선생님 장면이 이 옆에 들어온다. -->
+  <canvas id="board" aria-label="칠판"></canvas>
+
+  <div id="topbar">
+    <span id="badge">검수 전 예시 수업</span>
+    <button id="voiceBtn" type="button">목소리 끄기</button>
+    <button id="muteBtn" type="button">분필 소리 끄기</button>
+  </div>
+
+  <div id="caption">
+    <span id="captionName">선생님</span>
+    <span id="captionText"></span>
+  </div>
+
+  <button id="replayBtn" class="bottomBtn" type="button" hidden>처음부터 다시 보기</button>
+  <button id="backBtn" class="bottomBtn" type="button" hidden>수업으로 돌아가기</button>
+
+  <!-- 끼어들기: 언제든 누를 수 있다 -->
+  <button id="askBtn" type="button" hidden>질문 있어요</button>
+
+  <!-- 학생이 한 질문을 받아쓴 것. 답하는 동안 화면에 남긴다. -->
+  <div id="heard" hidden></div>
+
+  <div id="panel" hidden>
+    <div id="panelCard">
+      <h2>어디가 헷갈려?</h2>
+      <div id="micRow" hidden>
+        <button id="micBtn" type="button">말로 물어보기</button>
+        <span id="micState"></span>
+      </div>
+      <div id="chips"></div>
+      <form id="askForm">
+        <input id="askInput" type="text" placeholder="직접 물어봐도 돼" autocomplete="off">
+        <button id="sendBtn" type="submit">보내기</button>
+      </form>
+      <p id="panelMsg"></p>
+      <button id="resumeBtn" type="button">괜찮아요, 계속 들을게요</button>
+      <p id="diag"></p>
+    </div>
+  </div>
+
+  <div id="start">
+    <div id="startCard">
+      <h1>칠판 옆 영어</h1>
+      <p>중등 영어, 수동태</p>
+      <button id="startBtn" type="button">수업 시작</button>
+      <p id="rotateHint">휴대폰은 가로로 돌리면 칠판이 더 크게 보여요.</p>
+    </div>
+  </div>
+
+  <script src="js/glyphs.js"></script>
+  <script src="js/board.js"></script>
+  <script src="js/lesson.js"></script>
+  <script src="js/questions.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: #171a19;
+  color: #f4f2ea;
+  font-family: "Pretendard", "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui, sans-serif;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] { display: none !important; }
+
+/* 칠판이 화면을 꽉 채운다 */
+#board {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+#topbar {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  right: max(12px, env(safe-area-inset-right));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  max-width: calc(100vw - 150px);
+  gap: 8px;
+  align-items: center;
+}
+
+#badge {
+  font-size: 12px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+  color: #d9d6c8;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 0;
+}
+
+#muteBtn, #voiceBtn {
+  font-size: 13px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+/* 선생님 말 (목소리가 붙기 전까지는 자막) */
+#caption {
+  position: fixed;
+  left: 50%;
+  bottom: max(18px, env(safe-area-inset-bottom));
+  transform: translate(-50%, 8px);
+  width: min(92vw, 860px);
+  padding: 12px 18px;
+  border-radius: 14px;
+  background: rgba(10, 14, 12, 0.78);
+  font-size: clamp(15px, 2.3vw, 21px);
+  line-height: 1.45;
+  opacity: 0;
+  transition: opacity 0.3s, transform 0.3s;
+  pointer-events: none;
+  word-break: keep-all;
+}
+
+#caption.show {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+#captionName {
+  display: inline-block;
+  margin-right: 10px;
+  padding: 1px 9px;
+  border-radius: 999px;
+  background: #f7dc6f;
+  color: #2a2a22;
+  font-size: 0.72em;
+  font-weight: 700;
+  vertical-align: 0.1em;
+}
+
+/* 끼어들기 버튼 */
+#askBtn {
+  position: fixed;
+  top: max(10px, env(safe-area-inset-top));
+  left: max(12px, env(safe-area-inset-left));
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: #f7dc6f;
+  color: #2a2a22;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* 질문 고르는 창 */
+#panel {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(10, 14, 12, 0.6);
+  overflow: auto;
+}
+
+#panelCard {
+  width: min(94vw, 620px);
+  padding: 18px;
+  border-radius: 18px;
+  background: #1f2a25;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+#panelCard h2 {
+  margin: 0 0 12px;
+  font-size: 19px;
+}
+
+#micRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+#micBtn {
+  flex: none;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: #f7dc6f;
+  color: #2a2a22;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+#micBtn.on {
+  background: #f5a9bc;
+  animation: pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% { box-shadow: 0 0 0 9px rgba(245, 169, 188, 0.25); }
+}
+
+#micState {
+  font-size: 14px;
+  color: #d9d6c8;
+  word-break: keep-all;
+}
+
+#heard {
+  position: fixed;
+  top: max(52px, calc(env(safe-area-inset-top) + 42px));
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 90vw;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(10, 14, 12, 0.72);
+  font-size: 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+#chips {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(240px, 100%), 1fr));
+  gap: 8px;
+}
+
+.chip {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: #2f6149;
+  font-size: 15px;
+  text-align: left;
+  word-break: keep-all;
+}
+
+#askForm {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+#askInput {
+  flex: 1;
+  min-width: 0;
+  padding: 11px 14px;
+  border-radius: 12px;
+  border: 1px solid #47564e;
+  background: #151c19;
+  color: inherit;
+  font: inherit;
+  font-size: 16px;
+}
+
+#sendBtn {
+  padding: 0 18px;
+  border-radius: 12px;
+  background: #f7dc6f;
+  color: #2a2a22;
+  font-weight: 700;
+}
+
+#panelMsg {
+  min-height: 1.2em;
+  margin: 10px 2px 0;
+  font-size: 14px;
+  color: #f5a9bc;
+  word-break: keep-all;
+}
+
+#resumeBtn {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+  padding: 11px;
+  border-radius: 12px;
+  background: transparent;
+  border: 1px solid #47564e;
+  font-size: 15px;
+}
+
+.bottomBtn {
+  position: fixed;
+  left: 50%;
+  bottom: max(24px, env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  padding: 13px 26px;
+  border-radius: 999px;
+  background: #f7dc6f;
+  color: #2a2a22;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+#start {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(10, 14, 12, 0.62);
+  padding: 16px;
+}
+
+#startCard { text-align: center; }
+
+#startCard h1 {
+  margin: 0 0 6px;
+  font-size: clamp(30px, 6vw, 52px);
+  letter-spacing: 0.02em;
+}
+
+#startCard p {
+  margin: 0 0 26px;
+  font-size: clamp(15px, 2.4vw, 20px);
+  color: #d9d6c8;
+}
+
+#startBtn {
+  padding: 16px 44px;
+  border-radius: 999px;
+  background: #f7dc6f;
+  color: #2a2a22;
+  font-size: clamp(18px, 3vw, 24px);
+  font-weight: 700;
+}
+
+#rotateHint {
+  display: none;
+  margin-top: 22px !important;
+  font-size: 14px !important;
+}
+
+@media (orientation: portrait) and (max-width: 700px) {
+  #rotateHint { display: block; }
+}
+
+#micBtn:disabled {
+  background: #47564e;
+  color: #a9b3ad;
+}
+
+/* 원인을 찾기 위한 작은 글씨 */
+#diag {
+  margin: 10px 2px 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #7f8c85;
+  word-break: break-all;
+}
